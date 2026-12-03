@@ -1,4 +1,4 @@
-FROM node:24.15.0-alpine3.22 AS build
+FROM node:26.3.0-alpine3.22 AS build
 WORKDIR /usr/src/app
 
 COPY packages/clearideas-contracts-core/package.json packages/clearideas-contracts-core/package.json
@@ -18,7 +18,7 @@ RUN npm run -w @clearideas/contracts-core build && \
     npm run -w @clearideas/ce build && \
     npm prune --omit=dev --workspaces
 
-FROM node:24.15.0-alpine3.22
+FROM node:26.3.0-alpine3.22
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S -u 1001 -G nodejs nodejs && \
     apk add --no-cache dumb-init ca-certificates
