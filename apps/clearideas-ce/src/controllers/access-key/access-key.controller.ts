@@ -57,7 +57,10 @@ export class AccessKeyController {
     const { publicAccessKey } = await this.accessKeyService.update({
       accountId: req.accountId,
       keyId: String(req.params.keyId),
-      ...req.body,
+      name: req.body.name,
+      description: req.body.description,
+      scopes: req.body.scopes,
+      expiresAt: req.body.expiresAt,
     })
     res.json({
       message: 'Access key updated successfully',

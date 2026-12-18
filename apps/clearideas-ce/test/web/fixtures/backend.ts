@@ -80,8 +80,9 @@ function allFilesOf(site: Site) {
 
 function deepMerge(target: Record<string, unknown>, source: Record<string, unknown>) {
   for (const [key, value] of Object.entries(source)) {
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-      const existing = target[key]
+      const existing = Object.hasOwn(target, key) ? target[key] : undefined
       target[key] = deepMerge(
         existing && typeof existing === 'object' && !Array.isArray(existing)
           ? (existing as Record<string, unknown>)
