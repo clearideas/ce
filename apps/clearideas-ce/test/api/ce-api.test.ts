@@ -22,6 +22,26 @@ describe('Clear Ideas CE API integration', () => {
     await ctx.close()
   })
 
+  it('keeps access key identity outside the editable fields', async () => {
+    const { body } = await agent
+      .post('/api/account/access-keys')
+      .send({ name: 'Initial', keyType: 'mcp', scopes: ['mcp:read'] })
+      .expect(201)
+    const path = `/api/account/access-keys/${body.accessKey.id}`
+    for (const field of ['accountId', 'keyId', 'toObjectId']) {
+      await agent
+        .patch(path)
+        .send({ name: 'Rejected', [field]: {} })
+        .expect(400)
+    }
+    await agent
+      .patch(path)
+      .send({ name: 'Renamed' })
+      .expect(200)
+      .expect(({ body }) => expect(body.accessKey.name).toBe('Renamed'))
+    await agent.delete(path).expect(200)
+  })
+
   it('serves health, protects API 404s from SPA fallback, and serves frontend routes', async () => {
     await agent
       .get('/api/health')
