@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## v0.3.0 — 2026-12-18
+
+### Security and maintenance
+
+- Updated Mongoose and the MongoDB driver, including the copy used by integration tests. Updated cross-spawn, glob and minimatch.
+- Access key updates now pass only editable fields to the service. The web test backend filters prototype keys when merging settings.
+- Docker images now publish when a GitHub release is published.
+
 ### AI chat (Ask)
 
 - **Ask** (new main navigation item, `/ask`): one question box over every site you can read that has AI chat turned on, or one site chosen when the conversation starts. Answers stream in, show what the assistant is doing ("Searching for …", "Reading …"), and list the files they are based on as links (with the site name when a conversation spans sites).
